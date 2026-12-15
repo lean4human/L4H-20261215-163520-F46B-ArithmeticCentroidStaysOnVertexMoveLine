@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "centroid as a function",
+      "id": "centroid",
+      "lean_fragment": "toppVertexCentroid {n : ℕ} (P : ToppPolygon n) : ℝ × ℝ :=\n  ((∑ i, (P i).1) / (n : ℝ), (∑ i, (P i).2) / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the line containing $v(0) m(0)$",
+      "id": "line",
+      "lean_fragment": "P i ≠ toppVertexCentroid P →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$t$ runs from $0$ to $1$",
+      "id": "time",
+      "lean_fragment": "∀ (t : ℝ), 0 ≤ t → t ≤ 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the moving vertex",
+      "id": "vertex",
+      "lean_fragment": "(∀ j, j ≠ i → Q j = P j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$v(t)$ moves on $L$",
+      "id": "move",
+      "lean_fragment": "Q i = P i + (t * s) • (toppVertexCentroid P - P i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m(t)$ remains on $L$",
+      "id": "invariant",
+      "lean_fragment": "∃ r : ℝ, toppVertexCentroid Q = P i + r • (toppVertexCentroid P - P i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bc14942ae6fd0931b8b4707ab11ccaf9958a7e09",
+  "reading": {
+    "en": {
+      "contribution": "The invariant line lets us describe the entire move using a direction computed at the start.",
+      "credit": "The Open Problems Project records this observation in Steve Gray’s problem. Joseph O’Rourke and Gray revised the entry in August 2005.",
+      "motivation": "When a vertex moves toward the arithmetic centroid, the centroid moves as well. Does that change the direction of the controlling line?",
+      "statement": "Let $v$ be a vertex of a labelled planar polygon with $n\\ge3$ vertices and $m$ its arithmetic centroid, with $v\\ne m$. Move $v$ to $v+ts(m-v)$, where $s$ is any real number and $0\\le t\\le1$, keeping every other vertex fixed. At every such time the new arithmetic centroid lies on the original line through $v$ and $m$.",
+      "title": "The arithmetic centroid stays on the original line during a vertex move"
+    },
+    "zh": {
+      "contribution": "共线性使我们只须在起点确定一次方向，就能描述整段运动。",
+      "credit": "The Open Problems Project 在 Steve Gray 提出的问题中记录了这一观察。Joseph O’Rourke 和 Gray 于 2005 年 8 月修订了该条目。",
+      "motivation": "一个顶点向顶点重心运动时，重心也会移动。这个变化会让原来的直线转向吗？",
+      "statement": "设 $n\\ge 3$，带标号平面多边形的顶点 $v$ 与顶点重心 $m$ 不重合。给定任意实数 $s$，令该点在时刻 $0\\le t\\le 1$ 移至 $v+ts(m-v)$，其余顶点不动。每一时刻的新顶点重心都在过 $v$ 和 $m$ 的初始直线上。",
+      "title": "移动单个顶点时顶点重心始终在初始直线上"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-163520-F46B-ArithmeticCentroidStaysOnVertexMoveLine",
+  "review_scope": {
+    "boundary_cases": "If s or t is zero, the centroid is unchanged. At later coincidences the original line is still defined. Initial coincidence is excluded because the two given points would not determine a line.",
+    "correspondence": {
+      "conclusion": "The new centroid is the initial vertex plus some scalar multiple of the original direction.",
+      "correspondence": "Only one summand changes in each coordinate of the arithmetic mean. Its displacement is t times s times the direction from the initial vertex to the initial centroid. Dividing by n gives the displacement of the centroid. Thus the scalar r measured from the initial vertex is one plus t times s divided by n. The same argument applies pointwise under any reparametrization.",
+      "definitions": "Multiplying the initial direction by an arbitrary real s specifies any endpoint on the line. Linear interpolation gives the point at time t.",
+      "hypotheses": "The index i is the moving label. Every other labelled point keeps its initial value. The two initial points must be distinct to define the line.",
+      "reviewer": "site-review-B5Ph-Zt34-u_Jek8QKSlvE-TWiDzAHc3l1Pcfh4c6SY",
+      "scope": "The present assertion concerns a single translation and its fixed line. The area centroid observation and the regularization problem are treated separately.",
+      "source_statement": "The first paragraph asserts that the vertex average stays on the original line throughout a single translation."
+    },
+    "dependencies": "Finite sums, products of reals and vector arithmetic. Guan’s fixed mean identity provides a second description of the line.",
+    "domains": "A polygon is a list of n planar points with n at least three. The time parameter is on the closed unit interval. The endpoint coefficient s is real.",
+    "nonvacuity": "The first vertex of the triangle with coordinates (0,0), (3,0), (0,3) differs from the initial centroid (1,1).",
+    "preparer": "site-publication-bc14942ae6fd0931b8b4707ab11ccaf9958a7e09",
+    "reviewer": "site-review-B5Ph-Zt34-u_Jek8QKSlvE-TWiDzAHc3l1Pcfh4c6SY",
+    "source_sha256": "0a0174c1c3d6910d54f90abba15bffce55c826fabfa998fca770a516224c35e9",
+    "target_digest": "c3d630ecb1961c1b1469aa01cacdfa7fbffb4246ec9dd44aa77c9b58e099e95f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Joseph O’Rourke",
+      "Steve Gray"
+    ],
+    "locator": "Problem 60, Partial and Related Results, motion of the arithmetic centroid",
+    "path": "README.md",
+    "prior_credit": "The Open Problems Project records this observation in Steve Gray’s problem. Joseph O’Rourke and Gray revised the entry in August 2005.",
+    "revision": "bc14942ae6fd0931b8b4707ab11ccaf9958a7e09",
+    "sha256": "0a0174c1c3d6910d54f90abba15bffce55c826fabfa998fca770a516224c35e9"
+  },
+  "source_digest": "0a0174c1c3d6910d54f90abba15bffce55c826fabfa998fca770a516224c35e9",
+  "sources": {
+    "README.md": {
+      "sha256": "0a0174c1c3d6910d54f90abba15bffce55c826fabfa998fca770a516224c35e9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Algebra.Module.Prod\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Algebra.Module.Pi\n\nabbrev ToppPolygon (n : ℕ) := Fin n → ℝ × ℝ\n\nnoncomputable def toppVertexCentroid {n : ℕ} (P : ToppPolygon n) : ℝ × ℝ :=\n  ((∑ i, (P i).1) / (n : ℝ), (∑ i, (P i).2) / (n : ℝ))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (P : ToppPolygon n) (i : Fin n), 3 ≤ n →\n    P i ≠ toppVertexCentroid P →\n    ∀ (t : ℝ), 0 ≤ t → t ≤ 1 → ∀ (s : ℝ) (Q : ToppPolygon n),\n      (∀ j, j ≠ i → Q j = P j) →\n      Q i = P i + (t * s) • (toppVertexCentroid P - P i) →\n      ∃ r : ℝ, toppVertexCentroid Q = P i + r • (toppVertexCentroid P - P i)\n",
+    "state": "preparing",
+    "target_digest": "c3d630ecb1961c1b1469aa01cacdfa7fbffb4246ec9dd44aa77c9b58e099e95f"
+  },
+  "target_id": "proposition"
+}

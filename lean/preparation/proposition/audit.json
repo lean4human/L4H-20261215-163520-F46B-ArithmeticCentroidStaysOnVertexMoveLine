@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For zero points the value is irrelevant and never used.",
+      "clause": "centroid",
+      "conclusion": "This is the mean of the vertex coordinates from the entry.",
+      "definitions": "Each coordinate is the sum over all vertices divided by their number.",
+      "dependencies": "Uses finite sums and division of real numbers.",
+      "hypotheses": "The number of vertices is at least three in the target.",
+      "nonvacuity": "For a triangle it is the common point of the medians.",
+      "quantifiers": "Defined for every list of points, with no condition.",
+      "scope_and_credit": "The entry defines the centroid by the same fraction of the sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case of coincidence is excluded explicitly.",
+      "clause": "line",
+      "conclusion": "Points of the line are written with a real parameter.",
+      "definitions": "The vertex and the mean are two different points.",
+      "dependencies": "Uses inequality of pairs of real numbers.",
+      "hypotheses": "Without this condition no line is determined.",
+      "nonvacuity": "Most polygons satisfy the condition at each vertex.",
+      "quantifiers": "Assumed for the given polygon and the chosen vertex.",
+      "scope_and_credit": "The entry speaks of the line containing the two points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the polygon has not changed.",
+      "clause": "time",
+      "conclusion": "The statement holds at each moment of the move.",
+      "definitions": "Time is a real number with two bounds.",
+      "dependencies": "Uses the order of real numbers only.",
+      "hypotheses": "Both end points of the interval are included.",
+      "nonvacuity": "Times in between give intermediate positions.",
+      "quantifiers": "Universal over all times from zero to one.",
+      "scope_and_credit": "The entry lets time run over the same interval.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For three vertices two of them stay fixed.",
+      "clause": "vertex",
+      "conclusion": "Only one vertex moves during the motion.",
+      "definitions": "The new polygon agrees with the old one there.",
+      "dependencies": "Uses equality of points and nothing else.",
+      "hypotheses": "The chosen vertex is any index of the polygon.",
+      "nonvacuity": "Such polygons exist for each choice of data.",
+      "quantifiers": "Stated for all vertices except the chosen one.",
+      "scope_and_credit": "The entry speaks of one moving vertex.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor zero describes a vertex at rest.",
+      "clause": "move",
+      "conclusion": "The vertex runs on the initial line at constant speed.",
+      "definitions": "The displacement is time times factor times the vector.",
+      "dependencies": "Uses scalar multiples of pairs of real numbers.",
+      "hypotheses": "The factor may be negative or larger than one.",
+      "nonvacuity": "The factor one takes the vertex to the old mean.",
+      "quantifiers": "Universal over all real factors for the final position.",
+      "scope_and_credit": "The entry lets the vertex move on the same line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the parameter equals one.",
+      "clause": "invariant",
+      "conclusion": "The parameter is one plus a fraction of the displacement.",
+      "definitions": "The new mean is a point of the initial line.",
+      "dependencies": "Follows from linearity of the finite sum.",
+      "hypotheses": "No further condition on the new polygon is used.",
+      "nonvacuity": "The mean really moves if the displacement is not zero.",
+      "quantifiers": "One real parameter is found for the new mean.",
+      "scope_and_credit": "This is the last sentence of the quoted passage.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8f88f39d598c6d46979500082429431fdfb71f3920f3693c315542c73345360f",
+  "repository": "lean4human/L4H-20261215-163520-F46B-ArithmeticCentroidStaysOnVertexMoveLine",
+  "reviewer_operation": "site-review-B5Ph-Zt34-u_Jek8QKSlvE-TWiDzAHc3l1Pcfh4c6SY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The entry says that the centroid remains on the line through the initial positions of the vertex and the centroid while the vertex moves along this line. The target states this for every time from zero to one, every final position on the line and every polygon with at least three vertices.",
+  "source_digest": "0a0174c1c3d6910d54f90abba15bffce55c826fabfa998fca770a516224c35e9",
+  "target_id": "proposition"
+}
