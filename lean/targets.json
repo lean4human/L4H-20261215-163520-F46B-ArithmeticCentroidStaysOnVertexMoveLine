@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "c3d630ecb1961c1b1469aa01cacdfa7fbffb4246ec9dd44aa77c9b58e099e95f",
-      "source": {
-        "revision": "bc14942ae6fd0931b8b4707ab11ccaf9958a7e09",
-        "path": "README.md",
-        "sha256": "0a0174c1c3d6910d54f90abba15bffce55c826fabfa998fca770a516224c35e9",
-        "authors": [
-          "Joseph O’Rourke",
-          "Steve Gray"
-        ],
-        "locator": "Problem 60, Partial and Related Results, motion of the arithmetic centroid",
-        "prior_credit": "The Open Problems Project records this observation in Steve Gray’s problem. Joseph O’Rourke and Gray revised the entry in August 2005."
-      },
       "reading": {
         "en": {
           "statement": "Let $v$ be a vertex of a labelled planar polygon with $n\\ge3$ vertices and $m$ its arithmetic centroid, with $v\\ne m$. Move $v$ to $v+ts(m-v)$, where $s$ is any real number and $0\\le t\\le1$, keeping every other vertex fixed. At every such time the new arithmetic centroid lies on the original line through $v$ and $m$.",
@@ -36,7 +23,44 @@
           "title": "移动单个顶点时顶点重心始终在初始直线上",
           "value": "共线性使我们只须在起点确定一次方向，就能描述整段运动。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "If s or t is zero, the centroid is unchanged. At later coincidences the original line is still defined. Initial coincidence is excluded because the two given points would not determine a line.",
+        "correspondence": {
+          "conclusion": "The new centroid is the initial vertex plus some scalar multiple of the original direction.",
+          "correspondence": "Only one summand changes in each coordinate of the arithmetic mean. Its displacement is t times s times the direction from the initial vertex to the initial centroid. Dividing by n gives the displacement of the centroid. Thus the scalar r measured from the initial vertex is one plus t times s divided by n. The same argument applies pointwise under any reparametrization.",
+          "definitions": "Multiplying the initial direction by an arbitrary real s specifies any endpoint on the line. Linear interpolation gives the point at time t.",
+          "hypotheses": "The index i is the moving label. Every other labelled point keeps its initial value. The two initial points must be distinct to define the line.",
+          "reviewer": "site-review-B5Ph-Zt34-u_Jek8QKSlvE-TWiDzAHc3l1Pcfh4c6SY",
+          "scope": "The present assertion concerns a single translation and its fixed line. The area centroid observation and the regularization problem are treated separately.",
+          "source_statement": "The first paragraph asserts that the vertex average stays on the original line throughout a single translation."
+        },
+        "dependencies": "Finite sums, products of reals and vector arithmetic. Guan’s fixed mean identity provides a second description of the line.",
+        "domains": "A polygon is a list of n planar points with n at least three. The time parameter is on the closed unit interval. The endpoint coefficient s is real.",
+        "evidence": {
+          "audit_sha256": "dd54d283b5deaba268febaa1c9171f9db3d2786e8b67181652556448be47ee60",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8f88f39d598c6d46979500082429431fdfb71f3920f3693c315542c73345360f"
+        },
+        "nonvacuity": "The first vertex of the triangle with coordinates (0,0), (3,0), (0,3) differs from the initial centroid (1,1).",
+        "preparer": "site-publication-bc14942ae6fd0931b8b4707ab11ccaf9958a7e09",
+        "reviewer": "site-review-B5Ph-Zt34-u_Jek8QKSlvE-TWiDzAHc3l1Pcfh4c6SY",
+        "source_sha256": "0a0174c1c3d6910d54f90abba15bffce55c826fabfa998fca770a516224c35e9",
+        "target_digest": "c3d630ecb1961c1b1469aa01cacdfa7fbffb4246ec9dd44aa77c9b58e099e95f"
+      },
+      "source": {
+        "authors": [
+          "Joseph O’Rourke",
+          "Steve Gray"
+        ],
+        "locator": "Problem 60, Partial and Related Results, motion of the arithmetic centroid",
+        "path": "README.md",
+        "prior_credit": "The Open Problems Project records this observation in Steve Gray’s problem. Joseph O’Rourke and Gray revised the entry in August 2005.",
+        "revision": "bc14942ae6fd0931b8b4707ab11ccaf9958a7e09",
+        "sha256": "0a0174c1c3d6910d54f90abba15bffce55c826fabfa998fca770a516224c35e9"
+      },
+      "state": "ready",
+      "target_digest": "c3d630ecb1961c1b1469aa01cacdfa7fbffb4246ec9dd44aa77c9b58e099e95f"
     }
   }
 }
