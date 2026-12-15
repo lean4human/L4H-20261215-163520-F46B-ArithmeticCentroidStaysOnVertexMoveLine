@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-163520-F46B-ArithmeticCentroidStaysOnVertexMoveLine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "c3d630ecb1961c1b1469aa01cacdfa7fbffb4246ec9dd44aa77c9b58e099e95f",
+      "source": {
+        "revision": "bc14942ae6fd0931b8b4707ab11ccaf9958a7e09",
+        "path": "README.md",
+        "sha256": "0a0174c1c3d6910d54f90abba15bffce55c826fabfa998fca770a516224c35e9",
+        "authors": [
+          "Joseph O’Rourke",
+          "Steve Gray"
+        ],
+        "locator": "Problem 60, Partial and Related Results, motion of the arithmetic centroid",
+        "prior_credit": "The Open Problems Project records this observation in Steve Gray’s problem. Joseph O’Rourke and Gray revised the entry in August 2005."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $v$ be a vertex of a labelled planar polygon with $n\\ge3$ vertices and $m$ its arithmetic centroid, with $v\\ne m$. Move $v$ to $v+ts(m-v)$, where $s$ is any real number and $0\\le t\\le1$, keeping every other vertex fixed. At every such time the new arithmetic centroid lies on the original line through $v$ and $m$.",
+          "title": "The arithmetic centroid stays on the original line during a vertex move",
+          "value": "The invariant line lets us describe the entire move using a direction computed at the start."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 3$，带标号平面多边形的顶点 $v$ 与顶点重心 $m$ 不重合。给定任意实数 $s$，令该点在时刻 $0\\le t\\le 1$ 移至 $v+ts(m-v)$，其余顶点不动。每一时刻的新顶点重心都在过 $v$ 和 $m$ 的初始直线上。",
+          "title": "移动单个顶点时顶点重心始终在初始直线上",
+          "value": "共线性使我们只须在起点确定一次方向，就能描述整段运动。"
+        }
+      }
+    }
+  }
 }
